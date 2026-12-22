@@ -1,0 +1,7 @@
+# Business glossary. TODO(S3-T06): fill in definitions and load them in schema/glossary.py
+# Example shape (design your own):
+# terms:
+#   - name: revenue
+#     definition: "Total of payment.amount"
+#     sql_hint: "SUM(payment.amount)"
+terms: []

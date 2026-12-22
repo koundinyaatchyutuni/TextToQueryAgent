@@ -1,0 +1,4 @@
+# TODO(S0-T06): rename to ci.yml and implement:
+#   on: pull_request + push to main
+#   jobs: checkout -> setup uv -> uv sync -> ruff check -> mypy src -> pytest
+# TODO(S4-T05): add an eval job (subset) with ANTHROPIC_API_KEY from repo secrets

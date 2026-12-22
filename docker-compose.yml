@@ -1,0 +1,5 @@
+# TODO(S0-T03): service `db`: postgres:16, env from .env, port 5432, named volume,
+#               mount ./docker/postgres/init to /docker-entrypoint-initdb.d, healthcheck (pg_isready)
+# TODO(S5-T03): service `redis`
+# TODO(S6-T03): service `api` built from ./Dockerfile, depends_on db (healthy) + redis
+services: {}
