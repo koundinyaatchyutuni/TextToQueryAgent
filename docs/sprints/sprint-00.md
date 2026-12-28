@@ -4,9 +4,9 @@
 
 | ID | Task | Pts | Due | Status |
 |---|---|---|---|---|
-| S0-T01 | Install tooling | 1 | Thu 24 Dec | ☐ |
-| S0-T02 | Accept ADR-0001, fill `pyproject.toml`, create venv | 2 | Sat 26 Dec | ☐ |
-| S0-T03 | Postgres + sample DB in Docker | 3 | Mon 28 Dec | ☐ |
+| S0-T01 | Install tooling | 1 | Thu 24 Dec | ☑ |
+| S0-T02 | Accept ADR-0001, fill `pyproject.toml`, create venv | 2 | Sat 26 Dec | ☐ late: commit pending |
+| S0-T03 | Postgres + sample DB in Docker | 3 | Mon 28 Dec | ☑ |
 | S0-T04 | Typed config (`config.py`) | 2 | Tue 29 Dec | ☐ |
 | S0-T05 | Lint, types, tests, pre-commit | 2 | Wed 30 Dec | ☐ |
 | S0-T06 | CI workflow | 2 | Thu 31 Dec | ☐ |
@@ -26,7 +26,7 @@ Read [ADR-0001](../adr/0001-tech-stack.md), edit it, mark Accepted. Then `uv add
 **Done when:** `uv sync` on a fresh clone works and `uv.lock` is committed.
 
 ### S0-T03 Postgres + sample DB
-Fill in `docker-compose.yml` (service `db`, postgres:16, volume, healthcheck). Download the **Pagila** (or Chinook)
+Fill in `docker-compose.yml` (service `db`, `pgvector/pgvector:pg18`, volume, healthcheck). Download the **Pagila** (or Chinook)
 SQL dump into `docker/postgres/init/` so it loads on first start.
 **Learn:** docker-entrypoint-initdb.d, named volumes, healthchecks.
 **Done when:** you can run `SELECT count(*) FROM film;` in your DB GUI.
