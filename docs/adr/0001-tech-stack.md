@@ -1,6 +1,6 @@
 # ADR-0001: Initial tech stack
 
-- **Status:** Proposed. **Your task S0-T02:** read it, change anything you disagree with, then mark it Accepted.
+- **Status:** Accepted (2026-12-28)
 - **Date:** 2026-12-22
 
 ## Decision (defaults suggested by your coach)
@@ -11,7 +11,7 @@
 | API framework | FastAPI | Async, typed, auto OpenAPI docs |
 | Settings | pydantic-settings | Typed config from env vars |
 | LLM | Anthropic Claude via official `anthropic` SDK, model `claude-opus-5-5` (configurable) | Strong at SQL + tool use |
-| Target DB | PostgreSQL 16 (Docker) with a sample dataset (Pagila or Chinook) | Realistic schema with FKs |
+| Target DB | PostgreSQL 18 with pgvector (Docker image `pgvector/pgvector:pg18`) and the Pagila sample dataset | Realistic schema with FKs; the vector extension is available if we need it |
 | DB driver | `psycopg` 3 + `psycopg_pool` | Modern, async-capable |
 | SQL parsing/validation | `sqlglot` | Parse SQL to an AST so you can enforce rules (never use regex for this) |
 | Cache / rate limit store | Redis | Standard, simple |
