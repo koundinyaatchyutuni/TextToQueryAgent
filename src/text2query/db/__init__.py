@@ -1,2 +1,1 @@
-"""db package.
-"""
+"""db package."""

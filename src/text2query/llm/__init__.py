@@ -1,2 +1,1 @@
-"""llm package.
-"""
+"""llm package."""

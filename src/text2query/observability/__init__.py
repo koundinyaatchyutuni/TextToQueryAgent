@@ -1,2 +1,1 @@
-"""observability package.
-"""
+"""observability package."""
