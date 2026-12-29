@@ -36,16 +36,17 @@ Cache it in memory, with a "schema version" hash.
 **Done when:** an integration test checks that `film` ↔ `film_actor` ↔ `actor` FKs are detected.
 
 ### S1-T06 LLM client (`llm/client.py`)
-A thin class around `anthropic.Anthropic` (or `AsyncAnthropic`). Model, timeout, max_retries come from config. Log token usage.
+A thin class around `genai.Client` from the `google-genai` SDK. API key, model, timeout, max_retries come from config. Log token usage.
 Keep the rest of the code SDK-agnostic: other modules call *your* wrapper.
-**Learn:** SDK typed errors (`RateLimitError`, `APIConnectionError`…), built-in retries (don't write your own retry loop).
+**Learn:** the SDK's error types, async client, timeouts and retry options. Use built-in retries if it has them; don't write your own
+loop. Expect 429 errors on the free tier.
 **Done when:** a unit test with a fake client checks that usage gets recorded.
 
 ### S1-T07 Prompt v1 (`agent/prompts.py`)
 System prompt: role, SQL dialect (PostgreSQL), rules (read-only, always LIMIT, only use listed tables), the schema
 text. Get **structured output** (JSON with `sql` + `explanation`) using the API's structured outputs feature
-(`output_config.format`), not by regex-parsing free text.
-**Learn:** look up structured outputs in the Claude docs; think about why stable content goes first (prompt caching later).
+(`response_format` with a JSON schema), not by regex-parsing free text.
+**Learn:** read the [structured output docs](https://aistudio.google.com/docs/structured-output); think about why stable content goes first (prompt caching later).
 **Done when:** 5 hand-written questions produce syntactically valid SQL.
 
 ### S1-T08 Wire it up

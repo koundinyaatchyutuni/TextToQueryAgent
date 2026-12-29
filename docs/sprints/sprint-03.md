@@ -1,10 +1,10 @@
 # Sprint 3: A real agent (tools, large schemas, follow-ups)
 **Dates:** Mon 1 Feb – Fri 12 Feb 2027 · **Capacity:** ~21 pts
-**Sprint goal:** Claude explores the database through tools in a loop, works on schemas too big to fit in one prompt, and handles follow-up questions.
+**Sprint goal:** Gemini explores the database through tools in a loop, works on schemas too big to fit in one prompt, and handles follow-up questions.
 
 | ID | Task | Pts | Due | Status |
 |---|---|---|---|---|
-| S3-T01 | Sprint planning + read the tool-use docs | 1 | Mon 1 Feb | ☐ |
+| S3-T01 | Sprint planning + read the function-calling docs | 1 | Mon 1 Feb | ☐ |
 | S3-T02 | Design the tool set | 2 | Tue 2 Feb | ☐ |
 | S3-T03 | Implement tool handlers | 3 | Thu 4 Feb | ☐ |
 | S3-T04 | Manual agent loop | 5 | Mon 8 Feb | ☐ |
@@ -17,16 +17,19 @@
 ---
 ### S3-T02 Tool design (`agent/tools.py`)
 Suggested tools: `list_tables`, `describe_tables(names)`, `get_sample_values(table, column)`, `run_sql(sql)`.
-Write precise descriptions: the model chooses tools by reading them. Use JSON schemas with `strict: true`.
-Write an ADR (ADR-0002) on why you chose these tools.
+Write precise descriptions: the model chooses tools by reading them. Describe parameters with JSON schemas.
+Write an ADR (ADR-0003) on why you chose these tools.
 
 ### S3-T03 Tool handlers
 Each tool is a plain Python function you can unit-test without the LLM. `run_sql` **must** go through the validator.
-Return errors as tool results (`is_error: true`) so the model can recover; don't raise them.
+Return errors as function results (with a clear error message) so the model can recover; don't raise them.
 
 ### S3-T04 The agent loop (`agent/orchestrator.py`)
-Write the loop by hand: send messages → if `stop_reason == "tool_use"`, run **all** tool calls and return **all**
-results in a single user message → repeat. Handle every stop reason (`end_turn`, `max_tokens`, `refusal`…).
+Write the loop by hand: send the input → if the response has `function_call` steps, run **all** of them and return **all**
+`function_result` items in the next request → repeat. Match each result to its call by ID, and resend `tools` every time.
+Handle every way a response can end: normal answer, cut off by the token limit, blocked or refused.
+If you manage history yourself, send the model's steps back unchanged, including their `signature` fields.
+Docs: [function calling](https://aistudio.google.com/docs/function-calling).
 Guard rails: max iterations, total timeout, token budget.
 **Learn:** this loop is the heart of every agent. Once you've written it yourself, frameworks stop being magic.
 **Done when:** a 3-table join question works, and the trace shows the tools that were called.
@@ -40,8 +43,10 @@ and comments; then add embeddings if needed). Include FK neighbours of the selec
 Business definitions ("revenue = sum(payment.amount)", "active customer = rented in last 30 days"). Inject the relevant ones into the prompt.
 
 ### S3-T07 Prompt caching
-Put stable content (system prompt, tool definitions, schema) first and mark a cache breakpoint.
-**Done when:** the second identical-schema request shows `cache_read_input_tokens > 0` in your logs.
+Put stable content (system prompt, tool definitions, schema) first. Gemini caches repeated prefixes automatically (implicit
+caching), so there is no breakpoint to mark. It is best-effort, and `gemini-helium` needs at least 4,096 input tokens.
+Docs: [caching](https://aistudio.google.com/docs/caching).
+**Done when:** repeated requests with the same 4,096+ token prefix show `usage.total_cached_tokens > 0` in your logs.
 
 ### S3-T08 Follow-ups
 A `conversation_id` with an in-memory store now (Redis in S5). Send the history so "now group it by month" works.

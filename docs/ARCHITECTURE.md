@@ -9,7 +9,7 @@
               │                                    │      ▲                                  │
               │               prompt + tools       │      │ tool calls                       │
               │                                    ▼      │                                  │
-              │                               llm/client ─┘   ◄──► Claude API                │
+              │                               llm/client ─┘   ◄──► Gemini API                │
               │                                    │                                         │
               │   agent/tools ─► schema/retriever ─► schema/introspector (cached schema)    │
               │              └─► sql/validator (sqlglot AST rules) ─► sql/executor          │
@@ -25,7 +25,7 @@
 1. **Auth + rate limit.** Who is asking, and are they allowed?
 2. **Cache lookup.** Same question + same schema version means the stored answer.
 3. **Schema retrieval.** Pick the relevant tables (you can't send a 500-table schema every time).
-4. **Agent loop.** Claude reasons, calls tools (`describe_tables`, `get_sample_values`, `run_sql`), reads results, fixes errors.
+4. **Agent loop.** Gemini reasons, calls tools (`describe_tables`, `get_sample_values`, `run_sql`), reads results, fixes errors.
 5. **Validation (every SQL, every time).** Single SELECT statement, allowed tables only, LIMIT enforced, no dangerous functions.
 6. **Execution.** Read-only DB user, read-only transaction, statement timeout, max rows.
 7. **Response.** `{sql, rows, columns, explanation, attempts, usage, request_id}`.
@@ -44,7 +44,7 @@ Never rely on the LLM to "behave". Each layer must hold even if the one above fa
 | `src/text2query/api/` | HTTP routes, request/response models, dependencies | S1 |
 | `src/text2query/db/` | Connection pool | S1 |
 | `src/text2query/schema/` | Introspection, retrieval, business glossary | S1, S3 |
-| `src/text2query/llm/` | Thin wrapper around the Anthropic SDK | S1 |
+| `src/text2query/llm/` | Thin wrapper around the Google Gen AI SDK (`google-genai`) | S1 |
 | `src/text2query/agent/` | Prompts, tool definitions, the loop | S1, S3 |
 | `src/text2query/sql/` | Validator + executor | S2 |
 | `src/text2query/core/` | Error types shared everywhere | S2 |

@@ -10,7 +10,7 @@
 | S0-T04 | Typed config (`config.py`) | 2 | Tue 29 Dec | ☐ |
 | S0-T05 | Lint, types, tests, pre-commit | 2 | Wed 30 Dec | ☐ |
 | S0-T06 | CI workflow | 2 | Thu 31 Dec | ☐ |
-| S0-T07 | Claude API credentials + hello-world script | 1 | Sat 2 Jan | ☐ |
+| S0-T07 | Gemini API key + hello-world script | 1 | Sat 2 Jan | ☐ |
 | S0-T08 | Sprint review + retro | 1 | Sun 3 Jan | ☐ |
 
 ---
@@ -20,7 +20,7 @@ Python 3.12, `uv`, Docker Desktop (WSL2 backend on Windows), Git, VS Code + Pyth
 
 ### S0-T02 Project dependencies
 Read [ADR-0001](../adr/0001-tech-stack.md), edit it, mark Accepted. Then `uv add` the runtime deps
-(fastapi, uvicorn[standard], pydantic-settings, anthropic, psycopg[binary], psycopg-pool, sqlglot) and dev deps
+(fastapi, uvicorn[standard], pydantic-settings, google-genai, psycopg[binary], psycopg-pool, sqlglot) and dev deps
 (pytest, pytest-asyncio, ruff, mypy, httpx).
 **Learn:** what a lockfile is, and why `uv.lock` gets committed.
 **Done when:** `uv sync` on a fresh clone works and `uv.lock` is committed.
@@ -32,7 +32,7 @@ SQL dump into `docker/postgres/init/` so it loads on first start.
 **Done when:** you can run `SELECT count(*) FROM film;` in your DB GUI.
 
 ### S0-T04 Typed config
-Implement `src/text2query/config.py` with pydantic-settings: DB URL, Anthropic model name, timeouts, max rows,
+Implement `src/text2query/config.py` with pydantic-settings: DB URL, Gemini API key and model name, timeouts, max rows,
 log level. Copy `.env.example` to `.env` (git-ignored!).
 **Learn:** 12-factor config, `SecretStr`.
 **Done when:** a unit test proves a missing required env var raises a clear error.
@@ -45,10 +45,10 @@ Configure ruff + mypy (strict-ish) + pytest in `pyproject.toml`. Add `.pre-commi
 Rename `.github/workflows/ci.yml.template` to `ci.yml` and write it: checkout, install uv, `uv sync`, ruff, mypy, pytest.
 **Done when:** a PR shows a green check.
 
-### S0-T07 Claude API access
-Sign in with `ant auth login` (browser sign-in to a Claude Console account), or create an API key in the Console
-and put `ANTHROPIC_API_KEY` in `.env`. Write `scripts/hello_claude.py` that asks Claude one question and prints the answer.
-**Learn:** read the Anthropic Python SDK README: client, `messages.create`, `usage` field.
+### S0-T07 Gemini API access
+Create an API key in [Google AI Studio](https://aistudio.google.com) and put it in `.env` as `GEMINI_API_KEY`. Don't link a
+billing account if you want to stay on the free tier. Write `scripts/hello_gemini.py` that asks Gemini one question and prints the answer.
+**Learn:** read the [Gemini quickstart](https://aistudio.google.com/docs/get-started): client, `interactions.create`, `usage` field.
 **Done when:** the script prints an answer plus its input/output token counts.
 
 ### S0-T08 Review + retro

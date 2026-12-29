@@ -28,4 +28,4 @@ company database, with the SQL shown, in under 10 seconds.
 - Multiple database dialects (MySQL, Snowflake, BigQuery): `sqlglot` makes this possible
 - Row-level security per tenant
 - Query explanations with chart suggestions
-- Move the agent loop to Claude Managed Agents and compare
+- Move the agent loop to a hosted agent service and compare

@@ -26,7 +26,7 @@ AWS ECS, or Azure Container Apps; write ADR-0003 on why). Secrets come from the 
 k6 or Locust: 20 concurrent users, mixed cached/uncached questions. Record p95 latency and error rate. Find your bottleneck (it'll be the LLM).
 
 ### S6-T06 Runbook (`docs/RUNBOOK.md`)
-How to deploy, roll back and rotate keys; what to do when Claude is down or the DB is slow. SLOs like "p95 under 10s, 99% success".
+How to deploy, roll back and rotate keys; what to do when Gemini is down or the DB is slow. SLOs like "p95 under 10s, 99% success".
 
 ### S6-T07 Security
 `pip-audit` / Dependabot, secret scanning, re-run `tests/security`. Ask Claude for a `/security-review` of the final diff.

@@ -20,7 +20,7 @@
 API keys stored **hashed**, sent in the `Authorization` header and checked in a FastAPI dependency. Per-key config (allowed tables, limits).
 
 ### S5-T03 Rate limiting (`security/rate_limit.py`)
-Token bucket in Redis per API key. Return 429 with a `Retry-After` header. Also handle Claude's own 429s gracefully.
+Token bucket in Redis per API key. Return 429 with a `Retry-After` header. Also handle Gemini's own 429s gracefully.
 
 ### S5-T04 Logging (`observability/logging.py`)
 JSON logs with `request_id`, key id, latency, tokens, attempts, outcome. **Don't log result rows or PII.**
