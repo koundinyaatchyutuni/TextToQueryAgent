@@ -1,0 +1,9 @@
+# Runs on every commit after: uv run pre-commit install
+# mypy and pytest run in CI instead, to keep commits fast.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8  # keep in step with the ruff version in uv.lock
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format

@@ -19,11 +19,11 @@ You are one person, so you play three roles. Be honest about which one you're in
 | Sprint | Dates | Goal |
 |---|---|---|
 | 0 | Wed 23 Dec 2026 – Sun 3 Jan 2027 | Foundations: tools, sample DB, config, CI skeleton |
-| 1 | Mon 4 Jan – Fri 15 Jan 2027 | Walking skeleton: question in, SQL out |
+| 1 | Mon 4 Jan – Fri 15 Jan 2027 | First agent: question in, SQL out (from a script) |
 | 2 | Mon 18 Jan – Fri 29 Jan 2027 | Safe execution: validate, run read-only, self-correct |
 | 3 | Mon 1 Feb – Fri 12 Feb 2027 | Real agent: tool-use loop, schema retrieval, follow-ups |
 | 4 | Mon 15 Feb – Fri 26 Feb 2027 | Evaluation: golden set, accuracy metrics, CI gate |
-| 5 | Mon 1 Mar – Fri 12 Mar 2027 | Production hardening: auth, limits, observability, guardrails |
+| 5 | Mon 1 Mar – Fri 12 Mar 2027 | API + hardening: endpoints, auth, limits, logging, guardrails |
 | 6 | Mon 15 Mar – Fri 26 Mar 2027 | Deploy & release v1.0.0 |
 
 ## Ceremonies (time-boxed)

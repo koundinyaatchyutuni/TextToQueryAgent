@@ -40,17 +40,17 @@ Never rely on the LLM to "behave". Each layer must hold even if the one above fa
 | Path | Responsibility | First touched |
 |---|---|---|
 | `src/text2query/config.py` | Typed settings from env | S0 |
-| `src/text2query/main.py` | App factory, lifespan (pool open/close) | S1 |
-| `src/text2query/api/` | HTTP routes, request/response models, dependencies | S1 |
-| `src/text2query/db/` | Connection pool | S1 |
+| `src/text2query/main.py` | App factory, lifespan (pool open/close) | S5 |
+| `src/text2query/api/` | HTTP routes, request/response models, dependencies | S5 |
+| `src/text2query/db/` | Connection pool | S5 |
 | `src/text2query/schema/` | Introspection, retrieval, business glossary | S1, S3 |
 | `src/text2query/llm/` | Thin wrapper around the Google Gen AI SDK (`google-genai`) | S1 |
 | `src/text2query/agent/` | Prompts, tool definitions, the loop | S1, S3 |
 | `src/text2query/sql/` | Validator + executor | S2 |
 | `src/text2query/core/` | Error types shared everywhere | S2 |
 | `src/text2query/security/` | Auth, rate limiting, guardrails | S5 |
-| `src/text2query/cache/` | Result cache | S5 |
-| `src/text2query/observability/` | Logging, metrics, tracing | S5 |
+| `src/text2query/cache/` | Result cache | Backlog |
+| `src/text2query/observability/` | Logging; metrics and tracing later | S5, Backlog |
 | `evals/` | Golden dataset + eval runner | S4 |
 | `tests/` | unit / integration / security tests | every sprint |
 | `docker/`, `Dockerfile`, `docker-compose.yml` | Local + prod containers | S0, S6 |
