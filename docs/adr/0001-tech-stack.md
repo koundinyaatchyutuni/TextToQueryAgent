@@ -1,6 +1,6 @@
 # ADR-0001: Initial tech stack
 
-- **Status:** Accepted (2026-12-28)
+- **Status:** Accepted (2026-12-28). The LLM choice is superseded by [ADR-0002](0002-llm-provider-gemini.md).
 - **Date:** 2026-12-22
 
 ## Decision (defaults suggested by your coach)
@@ -10,7 +10,7 @@
 | Package manager | `uv` | Fast, lockfile, manages Python versions |
 | API framework | FastAPI | Async, typed, auto OpenAPI docs |
 | Settings | pydantic-settings | Typed config from env vars |
-| LLM | Anthropic Claude via official `anthropic` SDK, model `claude-opus-5-5` (configurable) | Strong at SQL + tool use |
+| LLM (superseded by ADR-0002) | Anthropic Claude via official `anthropic` SDK, model `claude-opus-5-5` (configurable) | Strong at SQL + tool use |
 | Target DB | PostgreSQL 18 with pgvector (Docker image `pgvector/pgvector:pg18`) and the Pagila sample dataset | Realistic schema with FKs; the vector extension is available if we need it |
 | DB driver | `psycopg` 3 + `psycopg_pool` | Modern, async-capable |
 | SQL parsing/validation | `sqlglot` | Parse SQL to an AST so you can enforce rules (never use regex for this) |
