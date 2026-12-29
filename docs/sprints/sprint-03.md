@@ -49,4 +49,4 @@ Docs: [caching](https://aistudio.google.com/docs/caching).
 **Done when:** repeated requests with the same 4,096+ token prefix show `usage.total_cached_tokens > 0` in your logs.
 
 ### S3-T08 Follow-ups
-A `conversation_id` with an in-memory store now (Redis in S5). Send the history so "now group it by month" works.
+A `conversation_id` with an in-memory store now (Redis is in the backlog). Send the history so "now group it by month" works.

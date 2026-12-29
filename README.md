@@ -11,10 +11,11 @@ TextToQueryAgent is an AI agent that lets people talk to their database in every
 
 Every `TODO(Sx-Tyy)` in the code points to a task in a sprint file.
 
-## Quick start (works after Sprint 1)
+## Quick start
 ```bash
 cp .env.example .env
 docker compose up -d db
 uv sync
-uv run uvicorn text2query.main:app --reload
+uv run python scripts/ask.py "Which 5 films were rented most?"   # after Sprint 1
+uv run uvicorn text2query.main:app --reload                       # after Sprint 5
 ```

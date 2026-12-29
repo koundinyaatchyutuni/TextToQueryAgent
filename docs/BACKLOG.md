@@ -18,10 +18,19 @@ company database, with the SQL shown, in under 10 seconds.
 | | As a PO, business terms ("active customer", "revenue") mean what the business says | 3 |
 | **E4 Quality** | As a PO, I can measure accuracy and know whether a change helped or hurt | 4 |
 | | As a user, ambiguous questions get a clarifying question instead of a wrong answer | 4 |
-| **E5 Production readiness** | As an operator, only authenticated clients can call the API, within limits | 5 |
-| | As an operator, I can see logs, metrics, traces and cost per request | 5 |
+| **E5 Production readiness** | As a user, I can ask questions through an HTTP API | 5 |
+| | As an operator, only authenticated clients can call the API, within limits | 5 |
+| | As an operator, I can see logs and token usage per request | 5 |
 | | As a security reviewer, sensitive columns are never exposed, and injected text in data can't hijack the agent | 5 |
 | **E6 Delivery** | As an operator, I can deploy a versioned container through CI/CD with a runbook | 6 |
+
+## Deferred from Sprint 5 (pick up if there is time before v1.0)
+**S5-T05 Metrics + tracing (`observability/metrics.py`, `tracing.py`)**
+Prometheus `/metrics`: request count/latency, LLM latency, tokens, validator rejections, cache hit rate.
+OpenTelemetry spans: retrieve → llm → validate → execute.
+
+**S5-T06 Cache (`cache/result_cache.py`)**
+Key = hash(normalized question + schema version + key's permissions). TTL. Know when *not* to cache (questions like "today", "now").
 
 ## Icebox (after v1.0)
 - Web UI (chat + result table + chart)

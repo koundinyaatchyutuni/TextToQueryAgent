@@ -5,12 +5,12 @@
 | ID | Task | Pts | Due | Status |
 |---|---|---|---|---|
 | S0-T01 | Install tooling | 1 | Thu 24 Dec | ☑ |
-| S0-T02 | Accept ADR-0001, fill `pyproject.toml`, create venv | 2 | Sat 26 Dec | ☐ late: commit pending |
+| S0-T02 | Accept ADR-0001, fill `pyproject.toml`, create venv | 2 | Sat 26 Dec | ☑ (late) |
 | S0-T03 | Postgres + sample DB in Docker | 3 | Mon 28 Dec | ☑ |
-| S0-T04 | Typed config (`config.py`) | 2 | Tue 29 Dec | ☐ |
-| S0-T05 | Lint, types, tests, pre-commit | 2 | Wed 30 Dec | ☐ |
-| S0-T06 | CI workflow | 2 | Thu 31 Dec | ☐ |
-| S0-T07 | Gemini API key + hello-world script | 1 | Sat 2 Jan | ☐ |
+| S0-T04 | Typed config (`config.py`) | 2 | Tue 29 Dec | ☑ |
+| S0-T05 | Lint, types, tests, pre-commit | 2 | Wed 30 Dec | ☐ files ready, commit pending |
+| S0-T06 | CI workflow | 2 | Thu 31 Dec | ☐ file ready, needs a green PR |
+| S0-T07 | Gemini API key + hello-world script | 1 | Wed 30 Dec | ☐ in progress |
 | S0-T08 | Sprint review + retro | 1 | Sun 3 Jan | ☐ |
 
 ---
