@@ -1,2 +1,1 @@
-"""cache package.
-"""
+"""cache package."""
