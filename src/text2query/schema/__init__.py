@@ -1,2 +1,1 @@
-"""schema package.
-"""
+"""schema package."""

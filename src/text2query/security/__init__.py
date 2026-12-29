@@ -1,2 +1,1 @@
-"""security package.
-"""
+"""security package."""

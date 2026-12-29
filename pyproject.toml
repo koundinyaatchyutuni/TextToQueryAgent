@@ -31,3 +31,28 @@ dev = [
 ]
 
 # TODO(S0-T05): [tool.ruff], [tool.mypy], [tool.pytest.ini_options]
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # style errors
+    "F",   # real mistakes: unused imports, undefined names
+    "I",   # import order
+    "B",   # common bugs
+    "UP",  # outdated Python syntax
+    "S",   # security problems, such as SQL built from strings
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # allow assert in tests
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]        # the folder your tests are in
+asyncio_mode = "auto"       # "strict" or "auto": which one runs async tests without a marker?
+asyncio_default_fixture_loop_scope = "function"

@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     )
 
     database_url: SecretStr = Field(min_length=1)
-  
+
     gemini_api_key: SecretStr = Field(min_length=1)
 
     environment: Literal["dev", "qa", "prod"] = "dev"

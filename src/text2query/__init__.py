@@ -1,2 +1,1 @@
-"""TextToQueryAgent: natural-language questions to safe SQL.
-"""
+"""TextToQueryAgent: natural-language questions to safe SQL."""

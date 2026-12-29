@@ -1,2 +1,1 @@
-"""agent package.
-"""
+"""agent package."""
