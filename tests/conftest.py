@@ -1,7 +1,4 @@
-"""Shared pytest fixtures.
-
-TODO(S1-T08): fake LLM client fixture (CI must never call the real API).
-"""
+"""Shared pytest fixtures."""
 
 from collections.abc import Iterator
 
