@@ -5,10 +5,12 @@ TODO(S3-T04): support tools + return the full response (the orchestrator needs i
 
 import logging
 from dataclasses import dataclass
+from typing import Any
 
 from google import genai
 from google.genai import types
 from google.genai.interactions import Interaction
+from pydantic import BaseModel
 
 from text2query.config import Settings
 
@@ -63,9 +65,30 @@ class LLMClient:
         logger.info("Gemini call: model=%s usage=%s", self.model, result)
         return result
 
-    async def interact(self, query: str) -> LLMResponse:
-        """Send one question to Gemini and return its answer and token usage."""
-        response = await self.client.aio.interactions.create(model=self.model, input=query)
+    async def interact(
+        self,
+        query: str,
+        system: str | None = None,
+        output_model: type[BaseModel] | None = None,
+    ) -> LLMResponse:
+        """Send one question to Gemini and return its answer and token usage.
+
+        system: the rules Gemini must follow, kept apart from the question.
+        output_model: if given, the answer is JSON text in the shape of this model.
+        """
+        options: dict[str, Any] = {}
+        if system is not None:
+            options["system_instruction"] = system
+        if output_model is not None:
+            options["response_format"] = {
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": output_model.model_json_schema(),
+            }
+
+        response = await self.client.aio.interactions.create(
+            model=self.model, input=query, **options
+        )
         if not isinstance(response, Interaction):
             raise TypeError("Expected a full response, not a stream")
         usage = self.record_usage(response)

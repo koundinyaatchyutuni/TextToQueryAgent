@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from google.genai.interactions import Interaction
+from pydantic import BaseModel
 
 from text2query.config import Settings
 from text2query.llm.client import LLMClient, LLMUsage, build_genai_client
@@ -94,3 +95,23 @@ def test_build_genai_client_converts_timeout_and_retries(monkeypatch: pytest.Mon
     assert options.timeout == 1500  # seconds -> milliseconds
     assert options.retry_options is not None
     assert options.retry_options.attempts == 3  # first try + 2 retries
+
+
+async def test_interact_sends_system_prompt_and_output_format() -> None:
+    class Answer(BaseModel):
+        sql: str
+
+    client, create = make_client(make_interaction(None))
+
+    await client.interact("hi", system="the rules", output_model=Answer)
+
+    create.assert_awaited_once_with(
+        model="test-model",
+        input="hi",
+        system_instruction="the rules",
+        response_format={
+            "type": "text",
+            "mime_type": "application/json",
+            "schema": Answer.model_json_schema(),
+        },
+    )
