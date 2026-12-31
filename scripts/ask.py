@@ -23,7 +23,8 @@ async def main() -> None:
     llm = LLMClient(client, settings.gemini_model)
     agent = Orchestrator(llm, SchemaCache(), settings.max_rows)
 
-    with psycopg.connect(settings.database_url.get_secret_value()) as conn:
+    # autocommit: don't hold a transaction open while waiting for Gemini
+    with psycopg.connect(settings.database_url.get_secret_value(), autocommit=True) as conn:
         result = await agent.answer(question, conn)
 
     print(result.sql)

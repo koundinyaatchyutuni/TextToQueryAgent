@@ -5,7 +5,7 @@
 | ID | Task | Pts | Due | Status |
 |---|---|---|---|---|
 | S2-T01 | Sprint planning | 1 | Mon 18 Jan | ☐ |
-| S2-T02 | Read-only DB role + timeouts | 2 | Tue 19 Jan | ☐ |
+| S2-T02 | Read-only DB role + timeouts | 2 | Tue 19 Jan | ☑ |
 | S2-T03 | SQL validator (sqlglot) | 8 | Fri 22 Jan | ☐ |
 | S2-T04 | Executor | 3 | Mon 25 Jan | ☐ |
 | S2-T05 | Self-correction loop | 3 | Wed 27 Jan | ☐ |

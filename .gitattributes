@@ -1,0 +1,2 @@
+# psql runs this file inside a Linux container, so keep Linux line endings
+docker/postgres/init/90_readonly_role.sql text eol=lf

@@ -7,10 +7,10 @@
 | ID | Task | Pts | Due | Status |
 |---|---|---|---|---|
 | S1-T01 | Sprint planning | 1 | Mon 4 Jan | ☐ |
-| S1-T06 | LLM client wrapper | 3 | Wed 6 Jan | ☐ |
-| S1-T05 | Schema introspector | 5 | Mon 11 Jan | ☐ |
-| S1-T07 | Prompt v1 + structured output | 3 | Wed 13 Jan | ☐ |
-| S1-T08 | Wire it up in a script (`scripts/ask.py`) + tests | 3 | Thu 14 Jan | ☐ |
+| S1-T06 | LLM client wrapper | 3 | Wed 6 Jan | ☑ |
+| S1-T05 | Schema introspector | 5 | Mon 11 Jan | ☑ |
+| S1-T07 | Prompt v1 + structured output | 3 | Wed 13 Jan | ☑ |
+| S1-T08 | Wire it up in a script (`scripts/ask.py`) + tests | 3 | Thu 14 Jan | ☑ |
 | S1-T09 | Review + retro | 1 | Fri 15 Jan | ☐ |
 
 ---

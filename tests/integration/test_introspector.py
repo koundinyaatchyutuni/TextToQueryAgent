@@ -33,22 +33,16 @@ def test_partitions_are_hidden(tables: dict[str, Table]) -> None:
     assert not [name for name in tables if name.startswith("payment_")]
 
 
-def test_read_only_role_sees_the_same_schema(db_conn: psycopg.Connection) -> None:
-    """The agent will connect as a read-only role, which must still see the foreign keys."""
-    as_admin = introspect(db_conn)
-
-    # The db_conn fixture rolls this back, so the role never really exists.
-    db_conn.execute("CREATE ROLE t2q_test_reader")
-    db_conn.execute("GRANT USAGE ON SCHEMA public TO t2q_test_reader")
-    db_conn.execute("GRANT SELECT ON ALL TABLES IN SCHEMA public TO t2q_test_reader")
-    db_conn.execute("SET LOCAL ROLE t2q_test_reader")
-
-    assert introspect(db_conn) == as_admin
+def test_read_only_role_sees_the_same_schema(
+    db_conn: psycopg.Connection, admin_conn: psycopg.Connection
+) -> None:
+    """The app connects as a read-only role, which must still see the foreign keys."""
+    assert introspect(db_conn) == introspect(admin_conn)
 
 
-def test_reads_column_comments(db_conn: psycopg.Connection) -> None:
-    db_conn.execute("COMMENT ON COLUMN film.title IS 'Name of the film'")  # rolled back
+def test_reads_column_comments(admin_conn: psycopg.Connection) -> None:
+    admin_conn.execute("COMMENT ON COLUMN film.title IS 'Name of the film'")  # rolled back
 
-    film = next(table for table in introspect(db_conn) if table.name == "film")
+    film = next(table for table in introspect(admin_conn) if table.name == "film")
 
     assert next(c.comment for c in film.columns if c.name == "title") == "Name of the film"
